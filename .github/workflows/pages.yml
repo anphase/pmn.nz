@@ -1,9 +1,7 @@
 name: Deploy GitHub Pages
 
+# Manual only: the fleet deploys with scripts/deploy.sh (see README).
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
 
 permissions:
