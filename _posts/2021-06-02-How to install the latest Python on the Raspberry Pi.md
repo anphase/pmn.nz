@@ -3,6 +3,9 @@ layout: post
 title:  How to Install the Latest Version of Python on the Raspberry Pi
 categories: productivity
 date:   2021-06-02
+description: "How I built Python 3.9.5 from source on a Raspberry Pi, because Raspberry Pi OS does not always ship the latest version, in a guide from 2021."
+image: /assets/images/posts/python-raspberry-pi/social.jpg
+last_modified_at: 2026-11-18
 ---
 
 I love tinkering with Raspberry Pis, but one annoying thing about [Raspberry Pi OS](https://www.raspberrypi.com/software/), previously called Raspbian, is that it does not always ship with the latest version of Python.
@@ -29,7 +32,7 @@ Extract the files with *tar*:
 tar xf Python-3.9.5.tar.xz
 ```
 
-Enter extracted directory and compile. Running 4 simultaneous jobs should be good for the Pi 3/4 with the *make* command:
+Enter the extracted directory and compile. Running 4 simultaneous jobs should be good for the Pi 3/4 with the *make* command:
 ```bash
 cd Python-3.9.5
 ./configure --prefix=/usr/local/opt/python-3.9.5
@@ -48,8 +51,7 @@ sudo rm -r Python-3.9.5
 rm Python-3.9.5.tar.xz
 ```
 
-Create an alias for your newly installed Python in your *.bashrc* file.
-Open the *.bashrc* file with your chosen editor, vim, nano, etc. I'll use nano in this example:
+Create an alias for your newly installed Python in your *.bashrc* file by opening it with your chosen editor, vim, nano, etc. I'll use nano in this example:
 ```bash
 nano ~/.bashrc
 ```
