@@ -4,7 +4,7 @@ title: Projects
 permalink: /projects/
 ---
 
-# Projects
+## Projects
 
 A running list of things I've built, launched, or learned from. More detail on [panashe.nz](https://panashe.nz/).
 

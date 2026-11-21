@@ -8,6 +8,47 @@
 
   {% seo %}
 
+  {% if page.url == '/' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": "Panashe",
+        "url": "https://panashe.nz",
+        "description": "Writes notes, essays and book reviews at PMN, a personal workshop for experiments and useful nonsense.",
+        "image": "{{ site.url }}/public/apple-touch-icon-144-precomposed.png",
+        "sameAs": [
+          "https://panashe.nz",
+          "https://github.com/{{ site.github_username }}",
+          "https://twitter.com/{{ site.twitter_username }}"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ site.url }}/#website",
+        "name": "{{ site.title }}",
+        "url": "{{ site.url }}/",
+        "description": {{ site.description | strip | jsonify }},
+        "inLanguage": "{{ site.lang }}",
+        "publisher": { "@id": "{{ site.url }}/#person" }
+      },
+      {
+        "@type": "Blog",
+        "@id": "{{ site.url }}/blog/#blog",
+        "name": "{{ site.title }}: writing",
+        "url": "{{ site.url }}/blog/",
+        "isPartOf": { "@id": "{{ site.url }}/#website" },
+        "author": { "@id": "{{ site.url }}/#person" },
+        "publisher": { "@id": "{{ site.url }}/#person" }
+      }
+    ]
+  }
+  </script>
+  {% endif %}
+
   <!-- Apply a stored Light/Dark choice before first paint (see assets/js/theme-toggle.js) -->
   <script>
     (function () {

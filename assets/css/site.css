@@ -549,7 +549,7 @@ html {
 }
 
 /* About section */
-.sidebar-about h1 {
+.sidebar-about .site-title {
   color: #fff;
   margin-top: 0;
   font-family: "Abril Fatface", serif;
@@ -964,9 +964,11 @@ strong {
   color: var(--paper-soft);
 }
 
-.sidebar-about h1 {
+.sidebar-about .site-title {
   color: var(--paper-soft);
   font-family: var(--serif);
+  font-weight: 650;
+  margin-bottom: 0.5rem;
   font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 0.94;
 }
@@ -1079,8 +1081,15 @@ strong {
   padding: clamp(1.15rem, 3vw, 2.3rem);
 }
 
+/* Visually hidden, still the page's one h1 for assistive tech and crawlers */
 .page-title {
-  display: none;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .page-hero {
@@ -1502,8 +1511,11 @@ strong {
 }
 
 .home-intro h1,
-.blog-intro h1 {
+.blog-intro h2,
+.books-hero h2 {
   margin-top: 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 0.98;
 }
 
 .home-intro p,

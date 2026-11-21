@@ -2,6 +2,10 @@
 layout: page
 title: Home
 permalink: /
+image: /public/apple-touch-icon-144-precomposed.png
+twitter:
+  card: summary
+description: Notes, books, experiments, and other useful nonsense.
 ---
 
 <section class="home-intro">

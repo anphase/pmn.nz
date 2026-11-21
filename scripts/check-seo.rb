@@ -51,6 +51,9 @@ module SeoCheck
     end
     errs << "no og:title" if meta(html, "property", "og:title").to_s.empty?
     errs << "no og:url" if meta(html, "property", "og:url").to_s.empty?
+    errs << "no og:description" if meta(html, "property", "og:description").to_s.empty?
+    h1s = html.gsub(/<!--.*?-->/m, "").scan(/<h1[\s>]/i).size
+    errs << "#{h1s} <h1> elements (want 1)" unless h1s == 1
     errs.map { |e| "#{file}: #{e}" }
   end
 

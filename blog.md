@@ -6,7 +6,7 @@ permalink: /blog/
 
 <section class="blog-intro">
   <p class="eyebrow">Writing</p>
-  <h1>Posts and notes</h1>
+  <h2>Posts and notes</h2>
   <p>Notes on technology, DevOps, systems, and whatever else is tugging at my attention.</p>
 </section>
 

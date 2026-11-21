@@ -6,12 +6,12 @@ require "fileutils"
 require_relative "../scripts/check-seo"
 
 class CheckSeoTest < Minitest::Test
-  def page(title: "T", desc: true, canon: "https://pmn.nz/a/", og: true, extra: "")
+  def page(title: "T", desc: true, canon: "https://pmn.nz/a/", og: true, extra: "", body: "<h1>T</h1>")
     head = +"<title>#{title}</title>"
     head << '<meta name="description" content="d">' if desc
     head << %(<link rel="canonical" href="#{canon}">) if canon
-    head << '<meta property="og:title" content="T"><meta property="og:url" content="https://pmn.nz/a/">' if og
-    "<html><head>#{head}#{extra}</head></html>"
+    head << '<meta property="og:title" content="T"><meta property="og:url" content="https://pmn.nz/a/"><meta property="og:description" content="d">' if og
+    "<html><head>#{head}#{extra}</head><body>#{body}</body></html>"
   end
 
   def build(files, sitemap: ["https://pmn.nz/a/"], robots: "Sitemap: https://pmn.nz/sitemap.xml\n")
@@ -39,6 +39,11 @@ class CheckSeoTest < Minitest::Test
     assert_match(/duplicate title/, errs.join)
   end
 
+  def test_exactly_one_h1
+    assert_match(/a\/index.html: 0 <h1>/, build({ "a/index.html" => page(body: "<h2>x</h2>") }).join)
+    assert_match(/a\/index.html: 2 <h1>/, build({ "a/index.html" => page(body: "<h1>a</h1><h1 class=x>b</h1>") }).join)
+  end
+
   def test_canonical_off_origin_fails
     assert_match(/not on https:\/\/pmn.nz/, build({ "a/index.html" => page(canon: "https://example.com/a/") }).join)
   end
@@ -47,6 +52,7 @@ class CheckSeoTest < Minitest::Test
     errs = build({ "a/index.html" => page(og: false) }).join
     assert_match(/no og:title/, errs)
     assert_match(/no og:url/, errs)
+    assert_match(/no og:description/, errs)
   end
 
   def test_sitemap_listing_404_stub_and_unknown
