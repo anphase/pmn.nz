@@ -46,7 +46,6 @@ feed:
 twitter:
   username: anphase
 
-
 # Exclude from processing
 exclude:
   - Gemfile
