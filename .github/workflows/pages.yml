@@ -1,9 +1,9 @@
 name: Deploy GitHub Pages
 
+# Manual only (owner 2026-11-22: no automatic GitHub Actions). The normal
+# deploy is local: `coord ship pmn.nz` runs scripts/deploy.sh, which pushes
+# the build to gh-pages.
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
 
 permissions:
@@ -13,11 +13,12 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,6 +48,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: build
     steps:
       - name: Deploy
