@@ -6,10 +6,10 @@ name: Deploy GitHub Pages
 on:
   workflow_dispatch:
 
+# Read-only by default; only the deploy job may publish (the build job runs
+# third-party gems and must not be able to mint an OIDC token or deploy).
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -17,11 +17,16 @@ concurrency:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      pages: read  # configure-pages reads the site config
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -44,6 +49,9 @@ jobs:
           path: _site
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

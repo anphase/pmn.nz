@@ -13,6 +13,7 @@ trap 'rm -rf "$dest"' EXIT
 bundle config set --local path vendor/bundle
 bundle install
 bundle exec bundle-audit check --update
+ruby test/workflow_permissions_test.rb
 JEKYLL_ENV=production bundle exec jekyll build --destination "$dest"
 bundle exec htmlproofer "$dest" --disable-external
 ruby test/check_seo_test.rb
