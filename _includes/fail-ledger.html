@@ -1,5 +1,6 @@
 {%- assign ledger = site.fails | sort: "when" -%}
 {%- for fail in ledger %}
+{%- if fail.published != true and site.unpublished != true %}{%- continue %}{%- endif %}
 <h2 id="{{ fail.slug }}">{{ fail.title | escape }}</h2>
 <p><strong>When:</strong> {{ fail.when | escape }}</p>
 <p><strong>What:</strong> {{ fail.what | escape }}</p>
