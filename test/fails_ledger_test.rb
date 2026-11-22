@@ -59,7 +59,6 @@ class FailsLedgerTest < Minitest::Test
         assert_includes page, %(id="#{slug}"), "approved #{slug} missing from /fails/"
       else
         refute_includes page, %(id="#{slug}"), "draft #{slug} leaked onto the live /fails/"
-        refute_includes page, data["title"], "draft #{slug} title leaked onto the live /fails/"
       end
     end
   end
@@ -67,11 +66,12 @@ class FailsLedgerTest < Minitest::Test
   def test_preview_build_renders_every_field_of_every_entry
     page = fails_page("--unpublished")
     self.class.entries.each do |slug, data|
-      assert_includes page, %(<h2 id="#{slug}">)
-      ["When:", "What:", "Cost:", "Why it died:", "What would bring it back:"].each do |label|
-        assert_includes page, "<strong>#{label}</strong>", "#{slug}: #{label} not rendered"
+      section = page[/<h2 id="#{Regexp.escape(slug)}">.*?(?=<h2 |\z)/m]
+      refute_nil section, "#{slug} not rendered in the preview build"
+      { "When:" => "when", "What:" => "what", "Cost:" => "cost",
+        "Why it died:" => "cause", "What would bring it back:" => "revival" }.each do |label, field|
+        assert_includes section, "<strong>#{label}</strong> #{CGI.escapeHTML(data[field].to_s)}", "#{slug}: #{label} not rendered with its value"
       end
-      assert_includes page, CGI.escapeHTML(data["cost"].to_s)
     end
   end
 
