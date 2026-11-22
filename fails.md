@@ -49,3 +49,5 @@ Those notes could then become question-and-answer cards in Anki or a similar too
 Work in progress.
 
 **Updated September 2026:** The memory lives on! I've just picked up the [memory.bike](https://memory.bike/) domain again, and the project is starting to come alive.
+
+{% include fail-ledger.html %}

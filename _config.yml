@@ -91,3 +91,7 @@ collections:
   books:
     output: true
     permalink: /books/:name/
+  # One file per /fails/ ledger entry, rendered on fails.md. A draft says
+  # `published: false` and stays off the site until the owner approves it.
+  fails:
+    output: false
