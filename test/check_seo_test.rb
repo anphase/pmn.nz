@@ -7,7 +7,7 @@ require_relative "../scripts/check-seo"
 
 class CheckSeoTest < Minitest::Test
   LLMS_OK = "# PMN\n\n> Notes.\n\n## Pages\n\n- [Blog](https://pmn.nz/blog/)\n"
-  HOME_OK = '<a href="/about/">About</a><a href="/contact/">Contact</a><h2>What is PMN?</h2><p>a</p><h2>Who writes it?</h2><p>b</p>'
+  HOME_OK = '<a href="/about/">About</a><a href="/contact/">Contact</a><section class="home-faq"><h2>What is PMN?</h2><p>a</p><h2>Who writes it?</h2><p>b</p></section>'
 
   def page(title: "T", desc: true, canon: "https://pmn.nz/a/", og: true, extra: "", body: "<h1>T</h1>")
     head = +"<title>#{title}</title>"
@@ -108,7 +108,7 @@ class CheckSeoTest < Minitest::Test
   end
 
   def test_home_needs_about_contact_and_two_questions
-    errs = home("<h2>One?</h2>")
+    errs = home('<section class="home-faq"><h2>One?</h2></section>')
     assert_match(/home: no link to an about page/, errs)
     assert_match(/home: no link to a contact page/, errs)
     assert_match(/home: 1 question heading/, errs)
@@ -124,10 +124,27 @@ class CheckSeoTest < Minitest::Test
   end
 
   def test_home_links_must_be_real_routes_and_visible
-    errs = home('<a href="/blog/about-me/">x</a><a href="/blog/contact-us">y</a><!-- <a href="/about/">a</a><h2>A?</h2><h2>B?</h2> -->')
+    errs = home('<a href="/blog/about-me/">x</a><a href="/blog/contact-us">y</a><section class="home-faq"><!-- <h2>A?</h2><h2>B?</h2> --></section><!-- <a href="/about/">a</a> -->')
     assert_match(/no link to an about page/, errs)
     assert_match(/no link to a contact page/, errs)
     assert_match(/0 question heading/, errs)
+  end
+
+  def test_href_must_be_the_real_attribute
+    errs = home('<a data-href="/about/">a</a><a data-href="/contact/">c</a><h2>A?</h2><h2>B?</h2>')
+    assert_match(/no link to an about page/, errs)
+    assert_match(/no link to a contact page/, errs)
+    assert_empty home(HOME_OK.gsub('href=', 'href = '))
+  end
+
+  def test_questions_count_only_inside_the_faq
+    posts = '<h3><a href="/p/">Why?</a></h3><h3><a href="/q/">How?</a></h3>'
+    assert_match(/0 question heading/, home('<a href="/about/">A</a><a href="/contact/">C</a>' + posts))
+    assert_empty home(HOME_OK + posts)
+  end
+
+  def test_llms_txt_needs_a_link_entry
+    assert_match(/no link entries/, home(HOME_OK, llms: "# PMN\n\n## Pages\n"))
   end
 
   def test_mailto_counts_as_contact

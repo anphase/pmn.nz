@@ -112,13 +112,14 @@ module SeoCheck
     return ["index.html missing or a redirect stub"] + llms_errors(dir) unless home
 
     body = home.gsub(/<!--.*?-->/m, "")
-    hrefs = body.scan(/<a\s[^>]*href=["']([^"']*)["']/i).flatten
+    hrefs = body.scan(/<a\s(?:[^>]*\s)?href\s*=\s*["']([^"']*)["']/i).flatten
     mailto = hrefs.any? { |h| h.start_with?("mailto:") }
     paths = hrefs.map { |h| h[/\A[^?#]*/].delete_prefix(ORIGIN) }
     errs = []
     errs << "home: no link to an about page" unless paths.include?("/about/")
     errs << "home: no link to a contact page" unless mailto || paths.include?("/contact/")
-    questions = body.scan(%r{<h[23][^>]*>(.*?)</h[23]>}mi).count { |(t)| t.gsub(/<[^>]+>/, "").strip.end_with?("?") }
+    faq = body.scan(%r{<section\s[^>]*class=["'][^"']*\bhome-faq\b[^"']*["'][^>]*>(.*?)</section>}mi).flatten.join
+    questions = faq.scan(%r{<h[23][^>]*>(.*?)</h[23]>}mi).count { |(t)| t.gsub(/<[^>]+>/, "").strip.end_with?("?") }
     errs << "home: #{questions} question heading(s) (want 2 or more)" if questions < 2
     errs + llms_errors(dir)
   end
@@ -131,6 +132,7 @@ module SeoCheck
     errs = []
     errs << "llms.txt has no H1" unless text.match?(/^# \S/)
     errs << "llms.txt has no H2 section of links" unless text.match?(/^## \S/)
+    errs << "llms.txt has no link entries" unless text.match?(/^\s*[-*] \[[^\]]+\]\([^)\s]+\)/)
     errs
   end
 
