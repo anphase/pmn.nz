@@ -48,6 +48,7 @@ twitter:
 
 # Exclude from processing
 exclude:
+  - AGENTS.md
   - Gemfile
   - Gemfile.lock
   - node_modules
