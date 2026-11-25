@@ -106,11 +106,39 @@ module SeoCheck
          .map { |t, v| "duplicate title #{t.inspect}: #{v.map(&:first).join(', ')}" }
   end
 
+  # AnswerFit basics for the home page: about and contact routes, FAQ headings, llms.txt.
+  def home_errors(dir, pages)
+    home = pages["index.html"]
+    return ["index.html missing or a redirect stub"] + llms_errors(dir) unless home
+
+    body = home.gsub(/<!--.*?-->/m, "")
+    hrefs = body.scan(/<a\s[^>]*href=["']([^"']*)["']/i).flatten
+    mailto = hrefs.any? { |h| h.start_with?("mailto:") }
+    paths = hrefs.map { |h| h[/\A[^?#]*/].delete_prefix(ORIGIN) }
+    errs = []
+    errs << "home: no link to an about page" unless paths.include?("/about/")
+    errs << "home: no link to a contact page" unless mailto || paths.include?("/contact/")
+    questions = body.scan(%r{<h[23][^>]*>(.*?)</h[23]>}mi).count { |(t)| t.gsub(/<[^>]+>/, "").strip.end_with?("?") }
+    errs << "home: #{questions} question heading(s) (want 2 or more)" if questions < 2
+    errs + llms_errors(dir)
+  end
+
+  def llms_errors(dir)
+    llms = File.join(dir, "llms.txt")
+    return ["llms.txt missing"] unless File.exist?(llms)
+
+    text = File.read(llms, encoding: "UTF-8")
+    errs = []
+    errs << "llms.txt has no H1" unless text.match?(/^# \S/)
+    errs << "llms.txt has no H2 section of links" unless text.match?(/^## \S/)
+    errs
+  end
+
   def run(dir, root: File.expand_path("..", __dir__))
     all = pages(dir)
     real = all.reject { |_, html| redirect_stub?(html) }
     errs = real.flat_map { |f, html| page_errors(f, html) }
-    errs + title_errors(real) + post_image_errors(root, real) + sitemap_errors(dir, all) + robots_errors(dir)
+    errs + title_errors(real) + post_image_errors(root, real) + sitemap_errors(dir, all) + robots_errors(dir) + home_errors(dir, real)
   end
 end
 

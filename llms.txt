@@ -1,0 +1,13 @@
+# PMN
+
+> PMN (Panashe's Panache Panacea) is a personal workshop of notes, essays, book reviews and experiments.
+
+## Pages
+
+- [Home](https://pmn.nz/): what PMN is and the latest writing
+- [Blog](https://pmn.nz/blog/): essays and notes
+- [Books](https://pmn.nz/books/): reading notes
+- [Projects](https://pmn.nz/projects/): experiments and older projects
+- [Fails](https://pmn.nz/fails/): things that did not work
+- [About](https://pmn.nz/about/): who writes it (moved to https://panashe.nz/)
+- [Contact](https://pmn.nz/contact/): contact details (moved to https://panashe.nz/)

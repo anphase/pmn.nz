@@ -6,6 +6,9 @@ require "fileutils"
 require_relative "../scripts/check-seo"
 
 class CheckSeoTest < Minitest::Test
+  LLMS_OK = "# PMN\n\n> Notes.\n\n## Pages\n\n- [Blog](https://pmn.nz/blog/)\n"
+  HOME_OK = '<a href="/about/">About</a><a href="/contact/">Contact</a><h2>What is PMN?</h2><p>a</p><h2>Who writes it?</h2><p>b</p>'
+
   def page(title: "T", desc: true, canon: "https://pmn.nz/a/", og: true, extra: "", body: "<h1>T</h1>")
     head = +"<title>#{title}</title>"
     head << '<meta name="description" content="d">' if desc
@@ -19,6 +22,10 @@ class CheckSeoTest < Minitest::Test
       files.each do |f, html|
         FileUtils.mkdir_p(File.dirname(File.join(dir, f)))
         File.write(File.join(dir, f), html)
+      end
+      unless files.key?("index.html")
+        File.write(File.join(dir, "index.html"), page(title: "Home", canon: "https://pmn.nz/", body: "<h1>T</h1>#{HOME_OK}"))
+        File.write(File.join(dir, "llms.txt"), LLMS_OK)
       end
       File.write(File.join(dir, "sitemap.xml"), sitemap.map { |u| "<url><loc>#{u}</loc></url>" }.join)
       File.write(File.join(dir, "robots.txt"), robots) if robots
@@ -82,6 +89,58 @@ class CheckSeoTest < Minitest::Test
         assert_match(/no og:image/, errs)
         assert_match(/summary_large_image/, errs)
       end
+    end
+  end
+
+
+  def home(body, llms: LLMS_OK)
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, "index.html"), page(canon: "https://pmn.nz/", body: "<h1>T</h1>#{body}"))
+      File.write(File.join(dir, "sitemap.xml"), "")
+      File.write(File.join(dir, "robots.txt"), "Sitemap: https://pmn.nz/sitemap.xml")
+      File.write(File.join(dir, "llms.txt"), llms) if llms
+      Dir.mktmpdir { |root| return SeoCheck.run(dir, root: root).join }
+    end
+  end
+
+  def test_home_with_about_contact_faq_and_llms_passes
+    assert_empty home(HOME_OK)
+  end
+
+  def test_home_needs_about_contact_and_two_questions
+    errs = home("<h2>One?</h2>")
+    assert_match(/home: no link to an about page/, errs)
+    assert_match(/home: no link to a contact page/, errs)
+    assert_match(/home: 1 question heading/, errs)
+  end
+
+  def test_home_needs_llms_txt_with_h1
+    assert_match(/llms.txt missing/, home(HOME_OK, llms: nil))
+    assert_match(/llms.txt has no H1/, home(HOME_OK, llms: "no heading"))
+  end
+
+  def test_llms_txt_needs_an_h2_section
+    assert_match(/no H2/, home(HOME_OK, llms: "# PMN\n\n- [Blog](https://pmn.nz/blog/)\n"))
+  end
+
+  def test_home_links_must_be_real_routes_and_visible
+    errs = home('<a href="/blog/about-me/">x</a><a href="/blog/contact-us">y</a><!-- <a href="/about/">a</a><h2>A?</h2><h2>B?</h2> -->')
+    assert_match(/no link to an about page/, errs)
+    assert_match(/no link to a contact page/, errs)
+    assert_match(/0 question heading/, errs)
+  end
+
+  def test_mailto_counts_as_contact
+    assert_empty home(HOME_OK.sub('<a href="/contact/">Contact</a>', '<a href="mailto:a@b.c">m</a>'))
+  end
+
+  def test_missing_home_is_reported
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, "sitemap.xml"), "")
+      File.write(File.join(dir, "robots.txt"), "Sitemap: https://pmn.nz/sitemap.xml")
+      errs = SeoCheck.home_errors(dir, {}).join
+      assert_match(/index.html missing/, errs)
+      assert_match(/llms.txt missing/, errs)
     end
   end
 end

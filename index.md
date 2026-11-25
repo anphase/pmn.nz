@@ -68,3 +68,12 @@ description: Notes, books, experiments, and other useful nonsense.
     <p>My profile, CV, selected work, and contact details live on my real-name site.</p>
   </article>
 </section>
+
+<section class="home-faq" aria-label="Questions">
+  <h2>What is PMN?</h2>
+  <p>PMN, short for Panashe's Panache Panacea, is my personal workshop for reading notes, essays, fragments, lab ideas and half-polished things still worth keeping.</p>
+  <h2>Who writes it?</h2>
+  <p>Panashe. My profile, CV, selected work and contact details live on <a href="https://panashe.nz">panashe.nz</a>.</p>
+  <h2>Where can I read the writing?</h2>
+  <p>Essays and notes are on the <a href="{{ '/blog/' | relative_url }}">blog</a>, and what I have read is on the <a href="{{ '/books/' | relative_url }}">books</a> page.</p>
+</section>
