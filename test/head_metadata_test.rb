@@ -30,16 +30,23 @@ class HeadMetadataTest < Minitest::Test
     refute_match(/"image"/, person)
   end
 
-  # The home page has no description override, so {% seo %} and the graph both use site.description.
-  def test_website_description_comes_from_the_site
+  # The home page's description is first-person PMN voice, not the sidebar tagline, and the graph
+  # reads it from the page so {% seo %} (meta, og and its own WebSite entry) states the same thing.
+  def test_website_description_comes_from_the_home_page
     website = graph_entry("WebSite")
-    assert_match(/"description": \{\{ site\.description\b/, website)
+    assert_match(/"description": \{\{ page\.description\b/, website)
     front_matter = File.read(File.join(ROOT, "index.md"), encoding: "UTF-8")[/\A---\n.*?\n---\n/m]
-    refute_match(/^description:/, front_matter)
+    assert_includes front_matter, "\ndescription: PMN is my notebook for essays, technical notes, books I’ve read and experiments.\n"
   end
 
   def test_person_description
-    assert_includes HEAD, '"description": "I publish essays and technical notes on PMN alongside my reading notes and experiments."'
+    assert_includes HEAD, '"description": "I use PMN to publish essays and DevOps notes, record what I read and share experiments."'
+  end
+
+  # Only identity links that are verified as Panashe's: the personal site and GitHub.
+  def test_person_same_as_is_site_and_github_only
+    same_as = graph_entry("Person")[/"sameAs": \[(.*?)\]/m, 1].scan(/"([^"]+)"/).flatten
+    assert_equal ["https://panashe.nz", "https://github.com/{{ site.github_username }}"], same_as
   end
 
   # The Blog entry's name matches the linked page's title, "Blog".

@@ -5,6 +5,7 @@ permalink: /
 image: /public/apple-touch-icon-144-precomposed.png
 twitter:
   card: summary
+description: PMN is my notebook for essays, technical notes, books I’ve read and experiments.
 ---
 
 <section class="home-intro">

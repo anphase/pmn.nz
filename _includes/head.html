@@ -18,11 +18,10 @@
         "@id": "{{ site.url }}/#person",
         "name": "Panashe",
         "url": "https://panashe.nz",
-        "description": "I publish essays and technical notes on PMN alongside my reading notes and experiments.",
+        "description": "I use PMN to publish essays and DevOps notes, record what I read and share experiments.",
         "sameAs": [
           "https://panashe.nz",
-          "https://github.com/{{ site.github_username }}",
-          "https://twitter.com/{{ site.twitter_username }}"
+          "https://github.com/{{ site.github_username }}"
         ]
       },
       {
@@ -30,7 +29,7 @@
         "@id": "{{ site.url }}/#website",
         "name": "{{ site.title }}",
         "url": "{{ site.url }}/",
-        "description": {{ site.description | strip | jsonify }},
+        "description": {{ page.description | strip | jsonify }},
         "inLanguage": "{{ site.lang }}",
         "publisher": { "@id": "{{ site.url }}/#person" }
       },
