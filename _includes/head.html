@@ -18,7 +18,7 @@
         "@id": "{{ site.url }}/#person",
         "name": "Panashe",
         "url": "https://panashe.nz",
-        "description": "I share my notes, essays, book reviews and experiments on PMN.",
+        "description": "I publish essays and technical notes on PMN alongside my reading notes and experiments.",
         "sameAs": [
           "https://panashe.nz",
           "https://github.com/{{ site.github_username }}",
@@ -30,14 +30,14 @@
         "@id": "{{ site.url }}/#website",
         "name": "{{ site.title }}",
         "url": "{{ site.url }}/",
-        "description": {{ page.description | strip | jsonify }},
+        "description": {{ site.description | strip | jsonify }},
         "inLanguage": "{{ site.lang }}",
         "publisher": { "@id": "{{ site.url }}/#person" }
       },
       {
         "@type": "Blog",
         "@id": "{{ site.url }}/blog/#blog",
-        "name": "{{ site.title }}: writing",
+        "name": "{{ site.title }} Blog",
         "url": "{{ site.url }}/blog/",
         "isPartOf": { "@id": "{{ site.url }}/#website" },
         "author": { "@id": "{{ site.url }}/#person" },

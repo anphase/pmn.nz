@@ -5,7 +5,6 @@ permalink: /
 image: /public/apple-touch-icon-144-precomposed.png
 twitter:
   card: summary
-description: PMN collects my essays, reading notes and experiments.
 ---
 
 <section class="home-intro">
