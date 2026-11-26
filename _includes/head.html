@@ -18,8 +18,7 @@
         "@id": "{{ site.url }}/#person",
         "name": "Panashe",
         "url": "https://panashe.nz",
-        "description": "Writes notes, essays and book reviews at PMN, a personal workshop for experiments and useful nonsense.",
-        "image": "{{ site.url }}/public/apple-touch-icon-144-precomposed.png",
+        "description": "I share my notes, essays, book reviews and experiments on PMN.",
         "sameAs": [
           "https://panashe.nz",
           "https://github.com/{{ site.github_username }}",
@@ -31,7 +30,7 @@
         "@id": "{{ site.url }}/#website",
         "name": "{{ site.title }}",
         "url": "{{ site.url }}/",
-        "description": {{ site.description | strip | jsonify }},
+        "description": {{ page.description | strip | jsonify }},
         "inLanguage": "{{ site.lang }}",
         "publisher": { "@id": "{{ site.url }}/#person" }
       },
@@ -67,7 +66,7 @@
   <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}" defer></script>
 
   <!-- Icons -->
-  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ '/public/apple-touch-icon-144-precomposed.png' | relative_url }}">
+  <link rel="apple-touch-icon-precomposed" sizes="200x200" href="{{ '/public/apple-touch-icon-144-precomposed.png' | relative_url }}">
   <link rel="shortcut icon" href="{{ '/public/favicon.ico' | relative_url }}">
 
   <!-- RSS -->

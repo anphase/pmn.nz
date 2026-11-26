@@ -5,7 +5,7 @@ permalink: /
 image: /public/apple-touch-icon-144-precomposed.png
 twitter:
   card: summary
-description: Notes, books, experiments, and other useful nonsense.
+description: PMN collects my essays, reading notes and experiments.
 ---
 
 <section class="home-intro">

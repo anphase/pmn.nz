@@ -17,6 +17,7 @@ ruby test/workflow_permissions_test.rb
 JEKYLL_ENV=production bundle exec jekyll build --destination "$dest"
 bundle exec htmlproofer "$dest" --disable-external
 ruby test/check_seo_test.rb
+ruby test/head_metadata_test.rb
 ruby scripts/check-seo.rb "$dest"
 
 npm ci --no-audit --no-fund
